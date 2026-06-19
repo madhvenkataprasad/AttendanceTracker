@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Result</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .eligible {
+            color: #4CAF50;
+        }
+        .not-eligible {
+            color: #f44336;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        .confidence {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+            color: #666;
+        }
+        .details {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .detail-item {
+            margin: 10px 0;
+            color: #555;
+            font-size: 16px;
+        }
+        .detail-item strong {
+            color: #333;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if result.eligible %}
+        <div class="result-icon eligible">✅</div>
+        <h1 class="eligible">ELIGIBLE for Certificate</h1>
+        {% else %}
+        <div class="result-icon not-eligible">❌</div>
+        <h1 class="not-eligible">NOT ELIGIBLE for Certificate</h1>
+        {% endif %}
+        
+        <div class="confidence">
+            <strong>Confidence:</strong> {{ result.confidence }}
+        </div>
+        
+        <div class="details">
+            <div class="detail-item">
+                <strong>Total Duration:</strong> {{ result.total_duration }} minutes
+            </div>
+            <div class="detail-item">
+                <strong>Sessions Attended:</strong> {{ result.session_count }}
+            </div>
+            <div class="detail-item">
+                <strong>Average Duration per Session:</strong> {{ result.avg_duration }} minutes
+            </div>
+        </div>
+        
+        <a href="/" class="back-button">Check Another Student</a>
+    </div>
+</body>
+</html>
