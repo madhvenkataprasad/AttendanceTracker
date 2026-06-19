@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Certificate Eligibility Prediction System
 
 An ML-based system to predict student certificate eligibility based on attendance data from Zoom meetings.
@@ -170,3 +171,6 @@ The system uses a Random Forest classifier with:
 - Duplicate student entries are merged based on name, and their durations are summed
 - The model handles missing values by filling them with 0
 - Guest status and email presence are encoded as binary features
+=======
+# AttendanceTracker
+>>>>>>> f829cf8cd7e49a418dcee2d486e1ee2b16edf22c
